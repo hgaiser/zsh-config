@@ -15,9 +15,6 @@ plugins=(
 	# Use typed command as substring search through history.
 	zsh-users/zsh-history-substring-search
 
-	# A smarter cd.
-	rupa/z
-
 	# Suggest commands from history while typing.
 	zsh-users/zsh-autosuggestions
 

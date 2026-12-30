@@ -64,9 +64,11 @@ install_arch() {
 }
 
 install_arch zsh
-install_arch exa
+install_arch eza
 install_arch git
 install_arch fzf
+install_arch zoxide
+install_arch atuin
 
 msg "Setting required symbolic links."
 ln -sf $(realpath $(dirname "$0"))/zshenv $HOME/.zshenv
