@@ -1,7 +1,17 @@
 #!/bin/zsh
 
-source /usr/share/fzf/key-bindings.zsh
-source /usr/share/fzf/completion.zsh
+# New versions of fzf contain the zsh integration. Old versions have it in separate
+# files, and the location is different on each system.
+if fzf_init="$(fzf --zsh 2>/dev/null)" && [[ -n "$fzf_init" ]]; then
+	eval "$fzf_init"
+else
+	for dir in /usr/share/fzf /usr/share/fzf/shell /usr/share/doc/fzf/examples; do
+		try_source $dir/key-bindings.zsh
+		try_source $dir/completion.zsh
+	done
+	unset dir
+fi
+unset fzf_init
 
 zstyle ':completion:*' auto-description '<%d>'
 zstyle ':completion:*' completer _complete _ignored

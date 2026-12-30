@@ -53,30 +53,66 @@ exit_error() {
 	exit 1
 }
 
-install_arch() {
-	pacman -Qi $1 &> /dev/null
-	if [ $? -ne 0 ]; then
-		msg "Installing package '$1' from arch repository."
-		pacman -S $1
+# Run a command as root.
+as_root() {
+	if [[ $EUID -eq 0 ]]; then
+		"$@"
 	else
-		msg "Package '$1' already installed."
+		sudo "$@"
 	fi
 }
 
-install_arch zsh
-install_arch eza
-install_arch git
-install_arch fzf
-install_arch zoxide
-install_arch atuin
+# Install a package with the package manager of this system.
+install_package() {
+	if command -v pacman &> /dev/null; then
+		as_root pacman -S --needed --noconfirm "$1"
+	elif command -v brew &> /dev/null; then
+		brew install "$1"
+	elif command -v apt-get &> /dev/null; then
+		as_root apt-get install -y "$1"
+	elif command -v dnf &> /dev/null; then
+		as_root dnf install -y "$1"
+	elif command -v apk &> /dev/null; then
+		as_root apk add "$1"
+	else
+		return 1
+	fi
+}
+
+# Install a tool if its command is missing. The package has the same name.
+install_tool() {
+	if command -v "$1" &> /dev/null; then
+		msg "'$1' is already installed."
+		return
+	fi
+	msg "Installing '$1'."
+	install_package "$1"
+	command -v "$1" &> /dev/null
+}
+
+if command -v apt-get &> /dev/null; then
+	as_root apt-get update
+fi
+
+for tool in zsh git; do
+	install_tool $tool || exit_error "Could not install '$tool'."
+done
+
+# The config works without these tools.
+for tool in fzf eza zoxide atuin; do
+	install_tool $tool || warning "Could not install '$tool'. Continuing without it."
+done
 
 msg "Setting required symbolic links."
-ln -sf $(realpath $(dirname "$0"))/zshenv $HOME/.zshenv
-ln -sf $(realpath $(dirname "$0"))/aliases $HOME/.aliases
-ln -sf $(realpath $(dirname "$0"))/profile $HOME/.profile
+config_dir="$(cd "$(dirname "$0")" && pwd -P)"
+ln -sf "$config_dir/zshenv" "$HOME/.zshenv"
+ln -sf "$config_dir/aliases" "$HOME/.aliases"
+ln -sf "$config_dir/profile" "$HOME/.profile"
 
-msg "Setting shell to zsh."
-[[ ! -f "/usr/bin/zsh" ]] && exit_error "Zsh executable not found at /usr/bin/zsh."
-chsh --shell /usr/bin/zsh
+zsh_path="$(command -v zsh)"
+if [[ "$SHELL" != */zsh ]]; then
+	msg "Setting shell to zsh."
+	chsh -s "$zsh_path" || warning "Could not change the shell. Run: chsh -s $zsh_path"
+fi
 
 msg2 "Done."

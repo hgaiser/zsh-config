@@ -21,14 +21,16 @@ plugins=(
 	# Syntax highlighting for commands.
 	zsh-users/zsh-syntax-highlighting
 
-	# Color settings.
-	hgaiser/gruvbox-zsh
-
+	# Prompt. The settings are in .p10k.zsh.
 	romkatv/powerlevel10k
 )
 
 # The default color (8) is almost invisible on the gruvbox background.
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=7'
+
+# Color settings. .zshrc loads this plugin early. Load it here only to download it.
+[[ -r $gruvbox ]] || plugins+=(hgaiser/gruvbox-zsh)
+unset gruvbox
 
 # Load plugins.
 plugin-load $plugins

@@ -3,7 +3,9 @@
 # Disable Ctrl-S / Ctrl-Q starting / stopping output signals to the terminal.
 stty start undef stop undef
 
-source $HOME/.local/share/zsh/plugins/powerlevel10k/powerlevel10k.plugin.zsh
+# Set the terminal colors. This prints escape codes, so it must be above the instant prompt.
+gruvbox=$HOME/.local/share/zsh/plugins/gruvbox-zsh/gruvbox-zsh.plugin.zsh
+[[ -r $gruvbox ]] && source $gruvbox
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.config/zsh/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
