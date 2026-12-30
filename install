@@ -108,6 +108,8 @@ config_dir="$(cd "$(dirname "$0")" && pwd -P)"
 ln -sf "$config_dir/zshenv" "$HOME/.zshenv"
 ln -sf "$config_dir/aliases" "$HOME/.aliases"
 ln -sf "$config_dir/profile" "$HOME/.profile"
+mkdir -p "$HOME/.config/atuin"
+ln -sf "$config_dir/atuin/config.toml" "$HOME/.config/atuin/config.toml"
 
 zsh_path="$(command -v zsh)"
 if [[ "$SHELL" != */zsh ]]; then

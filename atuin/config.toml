@@ -1,0 +1,10 @@
+# Keep the up arrow for zsh-history-substring-search and ^T for fzf.
+bind_up_arrow = false
+bind_ai_resume = false
+
+# Enter puts the command on the prompt. It does not run the command.
+enter_accept = false
+
+# Keep history on this computer only.
+auto_sync = false
+update_check = false
