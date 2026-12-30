@@ -18,6 +18,9 @@ plugins=(
 	# A smarter cd.
 	rupa/z
 
+	# Suggest commands from history while typing.
+	zsh-users/zsh-autosuggestions
+
 	# Syntax highlighting for commands.
 	zsh-users/zsh-syntax-highlighting
 
@@ -26,6 +29,9 @@ plugins=(
 
 	romkatv/powerlevel10k
 )
+
+# The default color (8) is almost invisible on the gruvbox background.
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=7'
 
 # Load plugins.
 plugin-load $plugins
